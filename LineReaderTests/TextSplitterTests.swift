@@ -1,5 +1,5 @@
 import Testing
-@testable import Voicebox
+@testable import LineReader
 
 struct TextSplitterTests {
     @Test func splitsAtSentences() {

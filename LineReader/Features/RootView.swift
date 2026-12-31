@@ -9,7 +9,7 @@ struct RootView: View {
                 .navigationSplitViewColumnWidth(min: SidebarWidth.smallest, ideal: SidebarWidth.ideal, max: SidebarWidth.largest)
         } detail: {
             WorkArea()
-                .navigationTitle("Voicebox")
+                .navigationTitle("Line Reader")
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {
                         Menu("Compare", systemImage: "rectangle.stack") { CompareButtons(studio: studio) }

@@ -1,7 +1,7 @@
-# Voicebox: a private app for this Mac. Run `xcodegen` after changing this file or adding files.
-name: Voicebox
+# Line Reader, a Mac app that reads text aloud. Run `xcodegen` after changing this file or adding files.
+name: LineReader
 options:
-  bundleIdPrefix: local.voicebox
+  bundleIdPrefix: local.linereader
   developmentLanguage: en
   deploymentTarget:
     macOS: "26.0"
@@ -22,34 +22,36 @@ settings:
     ENABLE_HARDENED_RUNTIME: NO
 
 targets:
-  Voicebox:
+  LineReader:
     type: application
+    productName: Line Reader
     platform: macOS
-    sources: [Voicebox]
+    sources: [LineReader]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: local.voicebox.app
-        PRODUCT_NAME: Voicebox
+        PRODUCT_BUNDLE_IDENTIFIER: local.linereader.app
+        PRODUCT_NAME: Line Reader
+        PRODUCT_MODULE_NAME: LineReader
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-  VoiceboxTests:
+  LineReaderTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [VoiceboxTests]
+    sources: [LineReaderTests]
     dependencies:
-      - target: Voicebox
+      - target: LineReader
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: local.voicebox.tests
+        PRODUCT_BUNDLE_IDENTIFIER: local.linereader.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  Voicebox:
+  LineReader:
     build:
       targets:
-        Voicebox: all
-        VoiceboxTests: [test]
+        LineReader: all
+        LineReaderTests: [test]
     test:
-      targets: [VoiceboxTests]
+      targets: [LineReaderTests]

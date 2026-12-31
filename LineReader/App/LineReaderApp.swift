@@ -1,11 +1,11 @@
 import SwiftUI
 
 @main
-struct VoiceboxApp: App {
+struct LineReaderApp: App {
     @State private var studio = Studio()
 
     var body: some Scene {
-        Window("Voicebox", id: "main") {
+        Window("Line Reader", id: "main") {
             RootView()
                 .environment(studio)
                 .frame(minWidth: WindowSize.smallest.width, minHeight: WindowSize.smallest.height)

@@ -1,9 +1,9 @@
-# Voicebox
+# Line Reader
 
 A small Mac app that reads your text aloud in any voice installed on your Mac, with five feelings to choose from and a
 way to hear the same line in several voices, one after another.
 
-![The Voicebox window](docs/images/voicebox.png)
+![The Line Reader window](docs/images/line-reader.png)
 
 ## What it does
 
@@ -37,17 +37,17 @@ You need macOS 26 or later, Xcode 26 or later and [XcodeGen](https://github.com/
 ```bash
 brew install xcodegen
 xcodegen
-open Voicebox.xcodeproj
+open LineReader.xcodeproj
 ```
 
 Then press Run. To run the tests, press ⌘U. The tests that use the Siri voice need an American English Siri voice on the Mac.
 
-More natural voices: **System Settings › Accessibility › Read & Speak**, then the ⓘ beside **System voice**. Voicebox lists
+More natural voices: **System Settings › Accessibility › Read & Speak**, then the ⓘ beside **System voice**. Line Reader lists
 new voices the next time it opens.
 
 ## How it works
 
-The window is SwiftUI. The speaking is done by one short script, [`speak.js`](Voicebox/Resources/speak.js), which the app
+The window is SwiftUI. The speaking is done by one short script, [`speak.js`](LineReader/Resources/speak.js), which the app
 runs with macOS's own `/usr/bin/osascript`. Your text reaches the script as data in a JSON file, never as code or on a
 command line. The script writes an audio file; the app checks it is complete and in the right voice, then plays it.
 

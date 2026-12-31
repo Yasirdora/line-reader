@@ -2,12 +2,12 @@ import AVFoundation
 
 /// Saves readings as WAV files.
 nonisolated enum Recordings {
-    /// Music/Voicebox, or the folder set with `defaults write local.voicebox.app recordingsFolder <path>`.
+    /// Music/Line Reader, or the folder set with `defaults write local.linereader.app recordingsFolder <path>`.
     static var folder: URL {
         if let path = UserDefaults.standard.string(forKey: "recordingsFolder"), !path.isEmpty {
             return URL(filePath: path, directoryHint: .isDirectory)
         }
-        return URL.musicDirectory.appending(path: "Voicebox", directoryHint: .isDirectory)
+        return URL.musicDirectory.appending(path: "Line Reader", directoryHint: .isDirectory)
     }
 
     static func fileName(voice: Voice, feeling: Feeling?, text: String, date: Date) -> String {

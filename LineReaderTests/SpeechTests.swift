@@ -1,6 +1,6 @@
 import AVFoundation
 import Testing
-@testable import Voicebox
+@testable import LineReader
 
 struct SpeechRulesTests {
     private let siri = Voice(id: Voice.siriID, name: "Voice 6", language: "en-US", quality: 2)
@@ -10,7 +10,7 @@ struct SpeechRulesTests {
     }
 
     @Test func theAppNeverOpensSilent() throws {
-        let suite = "VoiceboxTests-\(UUID().uuidString)"
+        let suite = "LineReaderTests-\(UUID().uuidString)"
         let store = try #require(UserDefaults(suiteName: suite))
         defer { store.removePersistentDomain(forName: suite) }
         let preferences = Preferences(store: store)
@@ -68,7 +68,7 @@ struct SpeechRulesTests {
 
     init() throws {
         let script = try #require(Bundle.main.url(forResource: "speak", withExtension: "js"))
-        folder = FileManager.default.temporaryDirectory.appending(path: "VoiceboxTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        folder = FileManager.default.temporaryDirectory.appending(path: "LineReaderTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         engine = SpeechEngine(helper: Helper(script: script, folder: folder))
     }
 

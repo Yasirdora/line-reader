@@ -18,7 +18,7 @@ nonisolated struct SpeechEngine: Sendable {
     }
 
     static let temporaryFolder = FileManager.default.temporaryDirectory
-        .appending(path: "Voicebox-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
+        .appending(path: "LineReader-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
 
     func voices() async throws -> [Voice] {
         let answer = try await helper.run(.list, timeout: 30)
