@@ -13,6 +13,7 @@ struct RootView: View {
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {
                         Menu("Compare", systemImage: "rectangle.stack") { CompareButtons(studio: studio) }
+                            .labelStyle(.titleAndIcon)
                             .help("Hear this text in several voices or feelings, one after another")
                     }
                 }

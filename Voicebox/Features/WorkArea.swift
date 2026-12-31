@@ -50,6 +50,7 @@ struct DeliveryControls: View {
                 ForEach(Feeling.allCases) { Text($0.name).tag(Optional($0)) }
             }
             .pickerStyle(.segmented)
+            .buttonSizing(.flexible)
             .labelsHidden()
 
             Grid(alignment: .leading) {
