@@ -15,7 +15,7 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
-    # Signed for this Mac only, no team and no sandbox.
+    # Signed for the Mac it is built on, without a team or a sandbox: the app has to start /usr/bin/osascript.
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     ENABLE_APP_SANDBOX: NO

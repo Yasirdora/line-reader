@@ -1,8 +1,14 @@
 import AVFoundation
 
-/// Saves readings as WAV files outside the project folder.
+/// Saves readings as WAV files.
 nonisolated enum Recordings {
-    static let folder = FileManager.default.homeDirectoryForCurrentUser.appending(path: "Data/voicebox/Recordings", directoryHint: .isDirectory)
+    /// Music/Voicebox, or the folder set with `defaults write local.voicebox.app recordingsFolder <path>`.
+    static var folder: URL {
+        if let path = UserDefaults.standard.string(forKey: "recordingsFolder"), !path.isEmpty {
+            return URL(filePath: path, directoryHint: .isDirectory)
+        }
+        return URL.musicDirectory.appending(path: "Voicebox", directoryHint: .isDirectory)
+    }
 
     static func fileName(voice: Voice, feeling: Feeling?, text: String, date: Date) -> String {
         let day = date.formatted(.verbatim("\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased))\(minute: .twoDigits)\(second: .twoDigits)",
@@ -15,7 +21,7 @@ nonisolated enum Recordings {
     }
 
     @concurrent
-    static func save(_ reading: Reading, as name: String, in folder: URL = folder) async throws -> URL {
+    static func save(_ reading: Reading, as name: String, in folder: URL = Self.folder) async throws -> URL {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let target = folder.appending(path: name)
         let source = try AVAudioFile(forReading: reading.file)
