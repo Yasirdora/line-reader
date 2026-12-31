@@ -1,24 +1,38 @@
 # Line Reader
 
-A small Mac app that reads your text aloud in any voice installed on your Mac, with five feelings to choose from and a
-way to hear the same line in several voices, one after another.
+**Hear your words read aloud, in any voice on your Mac.**
 
-![The Line Reader window](docs/images/line-reader.png)
+![macOS 26 or later](https://img.shields.io/badge/macOS-26%2B-blue)
+![Swift 6](https://img.shields.io/badge/Swift-6-orange)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
-## What it does
+Line Reader is a small, native Mac app for trying out how a line sounds. Type or paste a text, choose a voice and a
+feeling, and press Speak. You can also hear the same line in several voices, or with several feelings, one after another.
 
-- **Every installed voice in one list.** Favourites first, then groups by accent, with search across all languages.
-- **Five feelings.** Neutral, Warm, Excited, Sad and Suspense set the speed, volume, pauses and pitch. You can also move the sliders yourself.
-- **Compare.** Hear one text in all your favourite voices, or in all five feelings.
-- **Long texts.** They are split at sentences, so nothing is cut off.
-- **No silent swaps.** If your Mac refuses a voice, the app says so and does not play another one in its place.
-- **Private.** No network access, no accounts, no dependencies.
+![The Line Reader window: voices on the left, the text and its delivery on the right](docs/images/line-reader.png)
+
+## Contents
+
+[Features](#features) · [Example](#example) · [Requirements](#requirements) · [Installation](#installation) ·
+[How to use it](#how-to-use-it) · [How it works](#how-it-works) · [Known limits](#known-limits) ·
+[Acknowledgements](#acknowledgements) · [Disclaimer](#disclaimer) · [Licence](#licence)
+
+## Features
+
+- **Every installed voice in one list**, with favourites, groups by accent, and search across all languages.
+- **Five feelings**: Neutral, Warm, Excited, Sad and Suspense. Each sets the speed, volume, pauses and pitch, and you can fine-tune all four.
+- **Compare** one text in all your favourite voices, or in all five feelings.
+- **Long texts read whole.** They are split at sentences, so nothing is cut off.
+- **No silent swaps.** If macOS refuses a voice, the app says so and never plays another one in its place.
+- **Private by design.** No network access, no account, no tracking, no third-party code in the app.
 
 ## Example
 
-Paste this line, choose a voice, and open **Compare › All Five Feelings**:
+Paste this line, choose a voice, and pick **Compare › All Five Feelings**:
 
 > Oh, there you are. Come in, come in, you must be freezing. I kept your dinner warm. And I saved you the last piece of cake.
+
+You will hear it five times, each with a different delivery:
 
 | Feeling | Speed | Volume | Pause between sentences | Pitch |
 |---|---|---|---|---|
@@ -28,43 +42,68 @@ Paste this line, choose a voice, and open **Compare › All Five Feelings**:
 | Sad | 0.82× | 70 % | 0.80 s | 0.90 |
 | Suspense | 0.78× | 55 % | 1.00 s | 0.95 |
 
-There are no audio samples here on purpose: Apple's licence does not allow recordings of its system voices to be shared.
+There are no audio samples here on purpose. See the [disclaimer](#disclaimer).
 
-## Build it
+## Requirements
 
-You need macOS 26 or later, Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+- macOS 26 or later
+- Xcode 26 or later
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+
+## Installation
+
+There is no ready-made download. Build the app from source:
 
 ```bash
+git clone https://github.com/Yasirdora/line-reader.git
+cd line-reader
 brew install xcodegen
 xcodegen
 open LineReader.xcodeproj
 ```
 
-Then press Run. To run the tests, press ⌘U. The tests that use the Siri voice need an American English Siri voice on the Mac.
+Press **Run** (⌘R) in Xcode. To run the tests, press ⌘U. Some of them need an American English Siri voice on the Mac.
 
-More natural voices: **System Settings › Accessibility › Read & Speak**, then the ⓘ beside **System voice**. Line Reader lists
-new voices the next time it opens.
+## How to use it
+
+| To do this | Do this |
+|---|---|
+| Read the text aloud | **Speak**, or ⌘Return |
+| Stop | **Stop**, or Esc |
+| Save the last reading as a WAV file | **Save Recording**, or ⌘S. Files go to `Music/Line Reader` |
+| Keep a voice at the top | Click the star beside it |
+| Get more natural voices | **System Settings › Accessibility › Read & Speak**, then ⓘ beside **System voice**. Reopen Line Reader afterwards |
 
 ## How it works
 
-The window is SwiftUI. The speaking is done by one short script, [`speak.js`](LineReader/Resources/speak.js), which the app
-runs with macOS's own `/usr/bin/osascript`. Your text reaches the script as data in a JSON file, never as code or on a
-command line. The script writes an audio file; the app checks it is complete and in the right voice, then plays it.
+The window is written in SwiftUI. A short script, [`speak.js`](LineReader/Resources/speak.js), does the speaking with
+Apple's AVFoundation; the app runs it with macOS's own `/usr/bin/osascript`.
 
-## Limits
+1. The app splits the text into sentences and writes them to a temporary JSON file. The text is only ever data: it is never run as code or put on a command line.
+2. The script reads that file and turns the text into an audio file.
+3. The app checks that the audio is complete and in the voice you chose, and then plays it.
 
-- The voices have no real emotion control. A feeling is only speed, volume, pauses and pitch.
-- Some voices ignore pitch, the Siri voice among them. [The measurements](docs/PITCH.md) list the English ones.
-- Apps cannot ask macOS for the Siri voice directly. On macOS 27.2 the script can; a later macOS may stop that. Every other voice is unaffected.
-- It is not on the App Store and there is no ready-made download.
+## Known limits
 
-## Using the voices
+- System voices have no real emotion control. A feeling is only speed, volume, pauses and pitch.
+- Some voices ignore pitch, the Siri voice among them. See [the measurements](docs/PITCH.md) for the English voices.
+- macOS does not offer the Siri voice to apps directly. On macOS 27.2 it is available to the script; a later version of macOS may change that. The other voices do not depend on it.
+- The app runs without the App Sandbox, because it has to start the script. It is not meant for the App Store.
 
-The voices belong to Apple and are not part of this project. The macOS licence limits them to personal, non-commercial
-use, so please keep recordings out of anything you publish or sell.
+## Acknowledgements
 
-This project is not connected with Apple. Siri and macOS are trademarks of Apple Inc.
+- **Apple**, for the system voices and for the SwiftUI, AVFoundation and Swift Testing frameworks this app is built on.
+- **[XcodeGen](https://github.com/yonaskolb/XcodeGen)** by Yonas Kolb and its contributors, which generates the Xcode project.
+- **[Shields.io](https://shields.io)**, for the badges on this page.
+
+## Disclaimer
+
+- **Independent project.** Line Reader is not affiliated with, sponsored by or endorsed by Apple Inc. Apple, Mac, macOS, Siri, SwiftUI and Xcode are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
+- **The voices are not part of this project.** They belong to Apple and come with your copy of macOS. No voice and no recording of a voice is included here.
+- **Your use of the voices is your responsibility.** The macOS licence limits the system voices to personal, non-commercial use and does not allow recordings of them to be shared publicly. Read the licence that came with your version of macOS before you use a recording anywhere.
+- **No warranty.** The software is provided as it is, without warranty of any kind. The [licence](LICENSE) has the full terms.
+- Nothing on this page is legal advice.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE).
+The source code is available under the [MIT licence](LICENSE). The licence covers the code only, not Apple's voices.
