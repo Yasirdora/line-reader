@@ -56,7 +56,7 @@ struct DeliveryControls: View {
             Grid(alignment: .leading) {
                 NumberSlider(title: "Speed", value: $studio.delivery.speed, range: 0.5...1.5, step: 0.01,
                              shown: "\(studio.delivery.speed.formatted(.number.precision(.fractionLength(2))))×")
-                NumberSlider(title: "Volume", value: $studio.delivery.volume, range: 0...1, step: 0.01,
+                NumberSlider(title: "Volume", value: $studio.delivery.volume, range: Delivery.quietest...1, step: 0.01,
                              shown: studio.delivery.volume.formatted(.percent.precision(.fractionLength(0))))
                 NumberSlider(title: "Pause between sentences", value: $studio.delivery.pause, range: 0...2, step: 0.05,
                              shown: "\(studio.delivery.pause.formatted(.number.precision(.fractionLength(2)))) s")

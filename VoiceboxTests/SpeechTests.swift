@@ -9,6 +9,15 @@ struct SpeechRulesTests {
         #expect(Set(Feeling.allCases.map(\.delivery)).count == Feeling.allCases.count)
     }
 
+    @Test func theAppNeverOpensSilent() throws {
+        let suite = "VoiceboxTests-\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite))
+        defer { store.removePersistentDomain(forName: suite) }
+        let preferences = Preferences(store: store)
+        preferences.delivery = Delivery(volume: 0)
+        #expect(preferences.delivery.volume == Delivery.quietest)
+    }
+
     @Test func thePauseComesBetweenSentencesOnly() throws {
         let job = try HelperJob.speak("One. Two. Three.", voice: siri, delivery: Feeling.sad.delivery, output: URL(filePath: "/tmp/a.caf"))
         #expect(job.pieces?.map(\.pause) == [0.8, 0.8, 0])

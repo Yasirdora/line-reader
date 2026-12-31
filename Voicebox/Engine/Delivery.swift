@@ -3,12 +3,14 @@ import Foundation
 /// How a text is read: the four numbers the Mac's voices accept.
 nonisolated struct Delivery: Hashable, Codable, Sendable {
     var speed = 1.0
-    /// 0 to 1.
+    /// Up to 1. At 0 the Siri voice makes no speech at all, so the slider stops at `quietest`.
     var volume = 1.0
     /// Seconds of silence after each sentence.
     var pause = 0.35
     /// Siri and some other voices ignore it.
     var pitch = 1.0
+
+    static let quietest = 0.1
 }
 
 /// A named delivery. The voices have no real emotion, so a feeling is speed, volume, pauses and pitch.

@@ -18,7 +18,12 @@ struct Preferences {
     }
 
     var delivery: Delivery {
-        get { store.data(forKey: "delivery").flatMap { try? JSONDecoder().decode(Delivery.self, from: $0) } ?? Delivery() }
+        get {
+            var saved = store.data(forKey: "delivery").flatMap { try? JSONDecoder().decode(Delivery.self, from: $0) } ?? Delivery()
+            // An earlier build could save 0, and the app then opened silent.
+            saved.volume = max(saved.volume, Delivery.quietest)
+            return saved
+        }
         nonmutating set { store.set(try? JSONEncoder().encode(newValue), forKey: "delivery") }
     }
 
