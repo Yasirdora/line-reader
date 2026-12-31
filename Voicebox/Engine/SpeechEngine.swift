@@ -40,6 +40,12 @@ nonisolated struct SpeechEngine: Sendable {
         }
     }
 
+    /// Clears what a stopped reading left behind.
+    func removeAudio(except kept: URL?) {
+        let files = (try? FileManager.default.contentsOfDirectory(at: helper.folder, includingPropertiesForKeys: nil)) ?? []
+        for file in files where file.lastPathComponent != kept?.lastPathComponent { try? FileManager.default.removeItem(at: file) }
+    }
+
     /// Opens the audio itself, because the Mac can swap voices without saying so.
     static func check(_ answer: HelperAnswer, job: HelperJob, voice: Voice, file: URL) throws -> Reading {
         guard answer.ok else {

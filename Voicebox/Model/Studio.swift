@@ -141,6 +141,7 @@ final class Studio {
         guard !isBusy, !takes.isEmpty else { return }
         activity = .preparing
         status = Status(text: "Preparing…")
+        engine.removeAudio(except: finished?.reading.file)
         let text = text
         work = Task { await run(takes, text: text) }
     }
