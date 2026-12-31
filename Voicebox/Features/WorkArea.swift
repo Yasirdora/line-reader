@@ -39,7 +39,7 @@ struct DeliveryControls: View {
 
     var body: some View {
         @Bindable var studio = studio
-        let isSiri = studio.voice?.kind == .siri
+        let ignoresPitch = studio.voice?.ignoresPitch == true
         VStack(alignment: .leading) {
             HStack {
                 Text("Feeling").font(.headline)
@@ -60,8 +60,8 @@ struct DeliveryControls: View {
                 NumberSlider(title: "Pause between sentences", value: $studio.delivery.pause, range: 0...2, step: 0.05,
                              shown: "\(studio.delivery.pause.formatted(.number.precision(.fractionLength(2)))) s")
                 NumberSlider(title: "Pitch", value: $studio.delivery.pitch, range: 0.5...2, step: 0.01,
-                             shown: isSiri ? "Siri ignores pitch" : studio.delivery.pitch.formatted(.number.precision(.fractionLength(2))))
-                    .disabled(isSiri)
+                             shown: ignoresPitch ? "Not used by this voice" : studio.delivery.pitch.formatted(.number.precision(.fractionLength(2))))
+                    .disabled(ignoresPitch)
             }
         }
         .disabled(studio.isBusy)

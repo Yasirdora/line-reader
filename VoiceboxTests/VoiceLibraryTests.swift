@@ -19,6 +19,10 @@ struct VoiceLibraryTests {
         #expect(Voice(id: "com.apple.voice.Aman", name: "Aman", language: "en-IN", quality: 1).kind == .standard)
     }
 
+    @Test func onlyTheMeasuredVoicesIgnorePitch() {
+        #expect(voices.filter { $0.ignoresPitch }.map(\.name) == ["Voice 6", "Daniel"])
+    }
+
     @Test func groupsByAccentAndLeavesNoVoiceOut() {
         let english = VoiceLibrary.sections(of: voices, language: "en")
         #expect(english.map(\.title) == ["American", "British"])

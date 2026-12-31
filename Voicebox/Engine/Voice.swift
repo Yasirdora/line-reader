@@ -16,6 +16,9 @@ nonisolated struct Voice: Identifiable, Hashable, Codable, Sendable {
     /// The Mac calls its Siri voice "Voice 6"; the window says plainly what it is.
     var displayName: String { kind == .siri ? "Siri (\(name))" : name }
 
+    /// Measured on this Mac, 2026-12-31 (docs/PITCH.md): these read at the same pitch whatever is asked.
+    var ignoresPitch: Bool { kind == .siri || id.hasSuffix(".Daniel") }
+
     var languageCode: String { language.split(separator: "-").first.map(String.init) ?? language }
 
     var languageName: String {
