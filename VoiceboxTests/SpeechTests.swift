@@ -41,6 +41,7 @@ struct SpeechRulesTests {
     @Test func fileNamesHaveNoSlashes() {
         let name = Recordings.fileName(voice: siri, feeling: .warm, text: "and/or: who knows, really?", date: .now)
         #expect(name.hasSuffix(" Siri Warm - and-or- who knows, really?.wav"))
+        #expect(Recordings.fileName(voice: siri, feeling: nil, text: "Oh, there you are.", date: .now).hasSuffix(" Siri Custom - Oh, there you are.wav"))
     }
 
     private func writeSilence(to file: URL, rate: Double) throws {

@@ -10,7 +10,8 @@ nonisolated enum Recordings {
         let name = voice.kind == .siri ? "Siri" : voice.name
         let start = text.split(whereSeparator: \.isWhitespace).prefix(4).joined(separator: " ")
         let raw = "\(day) \(name) \(feeling?.name ?? "Custom") - \(start)"
-        return String(raw.map { "/:\\".contains($0) ? "-" : $0 }.prefix(100)) + ".wav"
+        let safe = String(raw.map { "/:\\".contains($0) ? "-" : $0 }.prefix(100))
+        return safe.trimmingCharacters(in: CharacterSet(charactersIn: " .,;-")) + ".wav"
     }
 
     @concurrent
