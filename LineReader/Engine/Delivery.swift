@@ -30,13 +30,24 @@ nonisolated enum Feeling: String, CaseIterable, Identifiable, Codable, Sendable 
         }
     }
 
+    /// A quote to try the feeling with. All are in the public domain, checked against Project Gutenberg's texts.
     var sampleLine: String {
         switch self {
-        case .neutral: "The last evening of the year is a quiet one. Outside, the street lights come on, one by one. Somewhere, a door opens, and a warm voice says: come in, you're just in time."
-        case .warm: "Oh, there you are. Come in, come in, you must be freezing. I kept your dinner warm. And I saved you the last piece of cake."
-        case .excited: "Wait, wait, wait. It worked? It actually worked! Oh my goodness, we did it! After all those nights, we really did it!"
-        case .sad: "I still set two cups on the table. Every morning. I know you're not coming back. I just... haven't told the kitchen yet."
-        case .suspense: "Shh. Don't move. Did you hear that? There's someone on the stairs... and we're the only ones home."
+        case .neutral: "Read not to contradict and confute; nor to believe and take for granted; nor to find talk and discourse; but to weigh and consider. Some books are to be tasted, others to be swallowed, and some few to be chewed and digested."
+        case .warm: "The only way to have a friend is to be one."
+        case .excited: "If one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours."
+        case .sad: "I hold it true, whate'er befall; I feel it, when I sorrow most; 'Tis better to have loved and lost than never to have loved at all."
+        case .suspense: "There is a tide in the affairs of men, which, taken at the flood, leads on to fortune; omitted, all the voyage of their life is bound in shallows and in miseries."
+        }
+    }
+
+    var sampleAuthor: String {
+        switch self {
+        case .neutral: "Francis Bacon"
+        case .warm: "Ralph Waldo Emerson"
+        case .excited: "Henry David Thoreau"
+        case .sad: "Alfred Tennyson"
+        case .suspense: "William Shakespeare"
         }
     }
 }

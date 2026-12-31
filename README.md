@@ -28,11 +28,17 @@ feeling, and press Speak. You can also hear the same line in several voices, or 
 
 ## Example
 
-Paste this line, choose a voice, and pick **Compare › All Five Feelings**:
+Open **Sample Lines** and pick a quote. It fills in the text and sets the feeling that goes with it:
 
-> Oh, there you are. Come in, come in, you must be freezing. I kept your dinner warm. And I saved you the last piece of cake.
+| Feeling | Quote | From |
+|---|---|---|
+| Neutral | "Read not to contradict and confute; nor to believe and take for granted; nor to find talk and discourse; but to weigh and consider. Some books are to be tasted, others to be swallowed, and some few to be chewed and digested." | Francis Bacon, *Of Studies* |
+| Warm | "The only way to have a friend is to be one." | Ralph Waldo Emerson, *Friendship* |
+| Excited | "If one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours." | Henry David Thoreau, *Walden* |
+| Sad | "I hold it true, whate'er befall; I feel it, when I sorrow most; 'Tis better to have loved and lost than never to have loved at all." | Alfred Tennyson, *In Memoriam* |
+| Suspense | "There is a tide in the affairs of men, which, taken at the flood, leads on to fortune; omitted, all the voyage of their life is bound in shallows and in miseries." | William Shakespeare, *Julius Caesar* |
 
-You will hear it five times, each with a different delivery:
+Then pick **Compare › All Five Feelings** to hear one quote five times, each with a different delivery:
 
 | Feeling | Speed | Volume | Pause between sentences | Pitch |
 |---|---|---|---|---|
@@ -94,6 +100,7 @@ Apple's AVFoundation; the app runs it with macOS's own `/usr/bin/osascript`.
 
 - **Apple**, for the system voices and for the SwiftUI, AVFoundation and Swift Testing frameworks this app is built on.
 - **[XcodeGen](https://github.com/yonaskolb/XcodeGen)** by Yonas Kolb and its contributors, which generates the Xcode project.
+- **[Project Gutenberg](https://www.gutenberg.org)**, for the texts the sample quotes were checked against. The quotes are in the public domain.
 - **[Shields.io](https://shields.io)**, for the badges on this page.
 
 ## Disclaimer

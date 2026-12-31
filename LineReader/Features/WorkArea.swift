@@ -14,7 +14,7 @@ struct WorkArea: View {
                 HStack {
                     Menu("Sample Lines") {
                         ForEach(Feeling.allCases) { feeling in
-                            Button(feeling.name) { studio.useSampleLine(feeling) }
+                            Button("\(feeling.name) – \(feeling.sampleAuthor)") { studio.useSampleLine(feeling) }
                         }
                     }
                     .fixedSize()
