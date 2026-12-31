@@ -1,0 +1,55 @@
+# Voicebox: a private app for this Mac. Run `xcodegen` after changing this file or adding files.
+name: Voicebox
+options:
+  bundleIdPrefix: local.voicebox
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    # Signed for this Mac only, no team and no sandbox.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_APP_SANDBOX: NO
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  Voicebox:
+    type: application
+    platform: macOS
+    sources: [Voicebox]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.voicebox.app
+        PRODUCT_NAME: Voicebox
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+  VoiceboxTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [VoiceboxTests]
+    dependencies:
+      - target: Voicebox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.voicebox.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Voicebox:
+    build:
+      targets:
+        Voicebox: all
+        VoiceboxTests: [test]
+    test:
+      targets: [VoiceboxTests]

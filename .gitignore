@@ -1,0 +1,6 @@
+.DS_Store
+Voicebox.xcodeproj/
+xcuserdata/
+DerivedData/
+.build/
+.env
